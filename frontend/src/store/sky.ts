@@ -11,6 +11,7 @@ export const useSkyStore = defineStore('sky', () => {
   const showLabels = ref(true)
   const showConstLines = ref(true)
   const showGrid = ref(true)
+  const preferChinese = ref(true)
   const selectedStar = ref<Star | null>(null)
   const searchQuery = ref('')
   const latitude = ref(39.9) // Beijing default
@@ -27,7 +28,9 @@ export const useSkyStore = defineStore('sky', () => {
   const filteredStars = computed(() => {
     if (!searchQuery.value) return []
     const q = searchQuery.value.toLowerCase()
-    return STARS.filter(s => s.name.toLowerCase().includes(q)).slice(0, 5)
+    return STARS.filter(s =>
+      s.name.toLowerCase().includes(q) || s.nameCn.includes(searchQuery.value)
+    ).slice(0, 5)
   })
 
   function projectStar(ra: number, dec: number, cx: number, cy: number, scale: number): [number, number] {
@@ -70,7 +73,7 @@ export const useSkyStore = defineStore('sky', () => {
   }
 
   return {
-    viewDate, zoom, panX, panY, showLabels, showConstLines, showGrid,
+    viewDate, zoom, panX, panY, showLabels, showConstLines, showGrid, preferChinese,
     selectedStar, searchQuery, latitude, localSiderealTime, filteredStars,
     projectStar, starRadius, spectralColor, selectStar,
     STARS, CONSTELLATIONS

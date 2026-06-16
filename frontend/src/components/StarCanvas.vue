@@ -102,7 +102,8 @@ function draw() {
     if (store.showLabels && star.mag < 2.5) {
       ctx.fillStyle = 'rgba(200,200,255,0.7)'
       ctx.font = `${10 * store.zoom}px system-ui`
-      ctx.fillText(star.name, x + radius + 4, y + 4)
+      const label = store.preferChinese ? star.nameCn : star.name
+      ctx.fillText(label, x + radius + 4, y + 4)
     }
   }
 
@@ -128,7 +129,8 @@ function draw() {
       const midStar = store.STARS[c.stars[0]]
       const [x, y] = store.projectStar(midStar.ra, midStar.dec, cx, cy, scale)
       if (x < -500) continue
-      ctx.fillText(c.nameCn, x - 20, y - 15 * store.zoom)
+      const label = store.preferChinese ? c.nameCn : c.name
+      ctx.fillText(label, x - 20, y - 15 * store.zoom)
     }
   }
 

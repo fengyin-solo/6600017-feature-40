@@ -6,12 +6,14 @@
 
       <!-- Search -->
       <div>
-        <input v-model="store.searchQuery" placeholder="搜索天体..." class="w-full bg-gray-800 rounded px-3 py-2 text-sm" />
+        <input v-model="store.searchQuery" placeholder="搜索天体（支持中文名）..." class="w-full bg-gray-800 rounded px-3 py-2 text-sm" />
         <div v-if="store.filteredStars.length" class="mt-1">
           <div v-for="s in store.filteredStars" :key="s.name"
             @click="store.selectedStar = s"
             class="bg-gray-800 p-2 rounded mt-1 cursor-pointer hover:bg-gray-700 text-sm">
-            {{ s.name }} <span class="text-gray-400">mag {{ s.mag }}</span>
+            <span v-if="store.preferChinese">{{ s.nameCn }} <span class="text-gray-400">({{ s.name }})</span></span>
+            <span v-else>{{ s.name }} <span class="text-gray-400">({{ s.nameCn }})</span></span>
+            <span class="text-gray-400 ml-2">mag {{ s.mag }}</span>
           </div>
         </div>
       </div>
@@ -38,6 +40,9 @@
       <!-- Toggles -->
       <div class="flex flex-col gap-2">
         <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" v-model="store.preferChinese" /> 中文优先展示
+        </label>
+        <label class="flex items-center gap-2 text-sm">
           <input type="checkbox" v-model="store.showLabels" /> 星名标签
         </label>
         <label class="flex items-center gap-2 text-sm">
@@ -50,7 +55,10 @@
 
       <!-- Star Info -->
       <div v-if="store.selectedStar" class="bg-gray-800 rounded-xl p-3">
-        <h3 class="text-amber-400 font-bold">{{ store.selectedStar.name }}</h3>
+        <h3 class="text-amber-400 font-bold">
+          <span v-if="store.preferChinese">{{ store.selectedStar.nameCn }} <span class="text-sm font-normal text-amber-300">({{ store.selectedStar.name }})</span></span>
+          <span v-else>{{ store.selectedStar.name }} <span class="text-sm font-normal text-amber-300">({{ store.selectedStar.nameCn }})</span></span>
+        </h3>
         <div class="text-xs text-gray-300 mt-2 space-y-1">
           <p>赤经: {{ store.selectedStar.ra.toFixed(2) }}h</p>
           <p>赤纬: {{ store.selectedStar.dec.toFixed(2) }}°</p>
@@ -63,7 +71,8 @@
       <div class="text-xs">
         <h4 class="text-gray-400 mb-1">可见星座</h4>
         <div v-for="c in store.CONSTELLATIONS" :key="c.name" class="py-1 text-gray-300">
-          {{ c.nameCn }} <span class="text-gray-500">({{ c.name }})</span>
+          <span v-if="store.preferChinese">{{ c.nameCn }} <span class="text-gray-500">({{ c.name }})</span></span>
+          <span v-else>{{ c.name }} <span class="text-gray-500">({{ c.nameCn }})</span></span>
         </div>
       </div>
 
